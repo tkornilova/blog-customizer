@@ -11,8 +11,9 @@ import {
 	contentWidthArr,
 	defaultArticleState,
 } from 'src/constants/articleProps';
+import { useCloseOnOutsideClickOrEsc } from './hooks/useCloseOnOutsideClickOrEsc';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 import styles from './ArticleParamsForm.module.scss';
 
@@ -22,10 +23,18 @@ type ArticleParamsFormProps = {
 
 export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 	const [isOpen, setIsOpen] = useState(false);
+	const asideRef = useRef<HTMLDivElement>(null);
+
+	useCloseOnOutsideClickOrEsc({
+		isOpenElement: isOpen,
+		elementRef: asideRef,
+		onClose: () => setIsOpen(false),
+	});
 
 	const [settings, setSettings] = useState({
 		...defaultArticleState,
 	});
+
 	const handleSettingChange = <K extends keyof typeof settings>(
 		key: K,
 		value: (typeof settings)[K]
@@ -52,10 +61,11 @@ export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 		<>
 			<ArrowButton isOpen={isOpen} onClick={() => setIsOpen((prev) => !prev)} />
 			<aside
+				ref={asideRef}
 				className={`
 					${styles.container}
 					${isOpen ? styles.container_open : ''}
-			`}>
+				`}>
 				<form className={styles.form} onSubmit={handleApplyBtn}>
 					<Select
 						title='Шрифт'
