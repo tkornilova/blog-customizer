@@ -36,6 +36,12 @@ export const ArticleParamsForm = () => {
 		console.log('Settings changed:', settings);
 	}, [settings]);
 
+	const handleResetBtn = () => {
+		setSettings({
+			...defaultArticleState,
+		});
+	};
+
 	return (
 		<>
 			<ArrowButton isOpen={isOpen} onClick={() => setIsOpen((prev) => !prev)} />
@@ -78,7 +84,12 @@ export const ArticleParamsForm = () => {
 						onChange={(value) => handleSettingChange('contentWidth', value)}
 					/>
 					<div className={styles.bottomContainer}>
-						<Button title='Сбросить' htmlType='reset' type='clear' />
+						<Button
+							title='Сбросить'
+							htmlType='reset'
+							type='clear'
+							onClick={handleResetBtn}
+						/>
 						<Button title='Применить' htmlType='submit' type='apply' />
 					</div>
 				</form>
