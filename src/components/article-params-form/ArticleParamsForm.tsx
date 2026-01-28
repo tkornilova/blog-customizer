@@ -12,7 +12,7 @@ import {
 	defaultArticleState,
 } from 'src/constants/articleProps';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 import styles from './ArticleParamsForm.module.scss';
 
@@ -35,10 +35,6 @@ export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 			[key]: value,
 		}));
 	};
-
-	useEffect(() => {
-		console.log('Settings changed:', settings);
-	}, [settings]);
 
 	const handleResetBtn = () => {
 		setSettings({
