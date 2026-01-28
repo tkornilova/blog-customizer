@@ -16,7 +16,11 @@ import { useState, useEffect } from 'react';
 
 import styles from './ArticleParamsForm.module.scss';
 
-export const ArticleParamsForm = () => {
+type ArticleParamsFormProps = {
+	onApply: (settings: typeof defaultArticleState) => void;
+};
+
+export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	const [settings, setSettings] = useState({
@@ -42,6 +46,12 @@ export const ArticleParamsForm = () => {
 		});
 	};
 
+	const handleApplyBtn = (evt: React.FormEvent<HTMLFormElement>) => {
+		evt.preventDefault();
+		onApply(settings);
+		setIsOpen(false);
+	};
+
 	return (
 		<>
 			<ArrowButton isOpen={isOpen} onClick={() => setIsOpen((prev) => !prev)} />
@@ -50,7 +60,7 @@ export const ArticleParamsForm = () => {
 					${styles.container}
 					${isOpen ? styles.container_open : ''}
 			`}>
-				<form className={styles.form}>
+				<form className={styles.form} onSubmit={handleApplyBtn}>
 					<Select
 						title='Шрифт'
 						options={fontFamilyOptions}
