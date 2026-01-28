@@ -9,14 +9,32 @@ import {
 	fontColors,
 	backgroundColors,
 	contentWidthArr,
+	defaultArticleState,
 } from 'src/constants/articleProps';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import styles from './ArticleParamsForm.module.scss';
 
 export const ArticleParamsForm = () => {
 	const [isOpen, setIsOpen] = useState(false);
+
+	const [settings, setSettings] = useState({
+		...defaultArticleState,
+	});
+	const handleSettingChange = <K extends keyof typeof settings>(
+		key: K,
+		value: (typeof settings)[K]
+	) => {
+		setSettings((prev) => ({
+			...prev,
+			[key]: value,
+		}));
+	};
+
+	useEffect(() => {
+		console.log('Settings changed:', settings);
+	}, [settings]);
 
 	return (
 		<>
@@ -30,29 +48,34 @@ export const ArticleParamsForm = () => {
 					<Select
 						title='Шрифт'
 						options={fontFamilyOptions}
-						selected={fontFamilyOptions[0]}
+						selected={settings.fontFamilyOption}
+						onChange={(value) => handleSettingChange('fontFamilyOption', value)}
 					/>
 					<RadioGroup
 						title='Размер шрифта'
 						options={fontSizeOptions}
-						selected={fontSizeOptions[0]}
+						selected={settings.fontSizeOption}
+						onChange={(value) => handleSettingChange('fontSizeOption', value)}
 						name='fontSize'
 					/>
 					<Select
 						title='Цвет шрифта'
 						options={fontColors}
-						selected={fontColors[0]}
+						selected={settings.fontColor}
+						onChange={(value) => handleSettingChange('fontColor', value)}
 					/>
 					<Separator />
 					<Select
 						title='Цвет фона'
 						options={backgroundColors}
-						selected={backgroundColors[0]}
+						selected={settings.backgroundColor}
+						onChange={(value) => handleSettingChange('backgroundColor', value)}
 					/>
 					<Select
 						title='Ширина контента'
 						options={contentWidthArr}
-						selected={contentWidthArr[0]}
+						selected={settings.contentWidth}
+						onChange={(value) => handleSettingChange('contentWidth', value)}
 					/>
 					<div className={styles.bottomContainer}>
 						<Button title='Сбросить' htmlType='reset' type='clear' />
