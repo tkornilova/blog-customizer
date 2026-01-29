@@ -47,9 +47,11 @@ export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 	};
 
 	const handleResetBtn = () => {
-		setSettings({
-			...defaultArticleState,
-		});
+		const resetSettings = { ...defaultArticleState };
+
+		setSettings(resetSettings);
+		onApply(resetSettings);
+		setIsOpen(false);
 	};
 
 	const handleApplyBtn = (evt: React.FormEvent<HTMLFormElement>) => {
